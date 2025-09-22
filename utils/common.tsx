@@ -1,6 +1,6 @@
 import { sidebarType } from "../common/enums";
 import { SideBarContentType } from "../common/types";
-import { AirdropIcon, CompareEffortsIcon, HomeIcon, ProgramPingIcon, SendSolIcon, TransferIcon, ViewEffortsIcon,  } from "../utils/Icons"
+import { AirdropIcon, ProgramPingIcon, SendSolIcon } from "../utils/Icons"
 
 
 export const sidebarRoutes: SideBarContentType[] = [
@@ -9,7 +9,7 @@ export const sidebarRoutes: SideBarContentType[] = [
     type: sidebarType.LINK,
     title: "Airdrop",
     path: "/",
-    Icon: <AirdropIcon className="w-6 h-auto" />
+    Icon: <AirdropIcon className="w-[20px] h-auto" />
   },
   {
     id: "transaction",

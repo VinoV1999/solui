@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Sidebar from "../../components/nav/Sidebar";
+import WalletContextProvider from "../../components/WalletContextProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +29,15 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <WalletContextProvider>
+          <div className="flex flex-col-reverse h-screen overflow-hidden md:flex-row">
+            <Sidebar />
+            {/* Main Content */}
+            <main className="flex-1 p-2 md:p-6 bg-gray-100 overflow-y-auto md:overflow-hidden">
+              {children}
+            </main>
+          </div>
+        </WalletContextProvider>
       </body>
     </html>
   );
